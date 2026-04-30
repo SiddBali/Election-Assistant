@@ -1,0 +1,136 @@
+.wizard-container {
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  border: 2px solid #ffffff; /* white border */
+  border-radius: var(--radius-lg);
+  background-color: rgba(255, 255, 255, 0.1); /* faint overlay */
+}
+
+.wizard-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.wizard-header h2 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wizard-header p {
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.wizard-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-fast);
+}
+
+.progress-step:hover {
+  transform: translateY(-3px);
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-step.active .step-number {
+  background: var(--accent-primary);
+  color: white;
+  border-color: transparent;
+}
+
+.progress-step.completed .step-number {
+  background: var(--success);
+  color: white;
+  border-color: transparent;
+}
+
+.step-title-small {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 80px;
+}
+
+.progress-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border-light);
+  margin: 0 0.5rem;
+}
+
+.progress-line.completed {
+  background: var(--accent-primary);
+}
+
+.wizard-content-area {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.step-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.step-description {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.step-action-btn {
+  margin-top: 0.5rem;
+}
+
+.wizard-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .wizard-progress {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .progress-line {
+    display: none;
+  }
+}
