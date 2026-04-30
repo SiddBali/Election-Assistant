@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Indian Election Assistant 🇮🇳
 
-## Getting Started
+A modern, highly interactive web application designed to guide Indian citizens through the democratic electoral process. The **Election Assistant** provides a comprehensive set of tools, local authentication, and an integrated offline chatbot to make voting information accessible, secure, and easy to understand.
 
-First, run the development server:
+## ✨ Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Offline-First Smart Assistant:** A fully self-contained chat interface powered by a custom keyword-matching algorithm. It accurately answers queries about the Election Commission of India (ECI), Electronic Voting Machines (EVMs), EPIC cards, and more without needing external API keys.
+- **Voter Process Wizard:** An interactive, step-by-step guide helping users verify their registration, explore voting options (In-Person, Postal Ballot, Home Voting), and understand ID requirements.
+- **Polling Booth Locator:** Detailed instructions on how to find polling booths using the official NVSP portal, Voter Helpline App, and SMS services.
+- **Registration Status Dashboard:** A personalized dashboard mocking the electoral roll status, assigning EPIC numbers, and displaying assembly constituency details.
+- **Premium Glassmorphism UI:** Built with custom CSS, offering a stunning dark-themed aesthetic with modern hover effects, deep contrasts, and micro-animations.
+- **Local Authentication:** Uses `better-sqlite3` to provide a robust local authentication system (Registration and Login workflows).
+
+---
+
+## 🏗️ Architecture
+
+The application is built entirely on the Next.js framework, utilizing React Server Components and local backend routes for SQLite data management.
+
+```mermaid
+graph TD
+    User([Voter / User]) -->|Interacts| UI[Next.js Frontend UI]
+    
+    subgraph Frontend [Client-Side Application]
+        UI --> Wizard[Process Wizard]
+        UI --> Status[Registration Status Page]
+        UI --> ChatWidget[Election Assistant Chat]
+        UI --> Options[Voting Options & Booth Locator]
+    end
+
+    subgraph Logic [Client-Side Logic]
+        ChatWidget --> QAEngine[Keyword Matching Engine\nelectionQA.js]
+        QAEngine -->|Returns| LocalDB[(Local Knowledge Base\n30+ ECI Topics)]
+    end
+
+    subgraph Backend [Next.js API Routes]
+        UI -->|Fetch / POST| AuthAPI[Auth Endpoints]
+        AuthAPI --> Register[api/auth/register]
+        AuthAPI --> Login[api/auth/login]
+    end
+
+    subgraph Database [Local Storage]
+        Register --> SQLite[(election.db\nbetter-sqlite3)]
+        Login --> SQLite
+    end
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🗺️ User Flow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Below is the standard journey for a user navigating the application.
 
-## Learn More
+```mermaid
+sequenceDiagram
+    actor User
+    participant App as Frontend (Next.js)
+    participant DB as SQLite DB
+    participant Bot as Offline Assistant
 
-To learn more about Next.js, take a look at the following resources:
+    User->>App: Visits Homepage
+    App->>User: Displays 3D Spline animation & Options
+    
+    User->>App: Clicks "Create Account"
+    App->>DB: Stores User Credentials
+    DB-->>App: Returns Success
+    App-->>User: Redirects to Login / Dashboard
+    
+    User->>App: Interacts with Process Wizard
+    App-->>User: Guides through Registration, Options, ID, Booth
+    
+    User->>App: Opens Floating Chatbot
+    User->>Bot: Asks "What is an EVM?"
+    Bot-->>User: Instantly replies with local EVM details
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## Deploy on Vercel
+### Prerequisites
+- Node.js 18+
+- npm or yarn
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Installation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/SiddBali/Election-Assistant.git
+   cd Election-Assistant
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+---
+
+## ☁️ Deployment
+
+This project is optimized for deployment on Google Cloud Run using Google Cloud Buildpacks, which automatically containerize the Next.js application along with the SQLite database.
+
+```bash
+# Authenticate with Google Cloud
+gcloud auth login
+gcloud config set project <your-project-id>
+
+# Deploy directly from source
+gcloud run deploy election-app --source . --region us-central1 --allow-unauthenticated
+```
